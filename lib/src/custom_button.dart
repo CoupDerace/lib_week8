@@ -1,20 +1,25 @@
 import 'package:flutter/material.dart';
 
 class CustomButton extends StatelessWidget {
-  final String text;
+  final String label;
   final VoidCallback onPressed;
+  final Color color;
 
   const CustomButton({
-    Key? key,
-    required this.text,
+    super.key,
+    required this.label,
     required this.onPressed,
-  }) : super(key: key);
+    this.color = Colors.blue,
+  });
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: onPressed,
-      child: Text(text),
+      style: ElevatedButton.styleFrom(
+        backgroundColor: color,
+      ),
+      child: Text(label),
     );
   }
 }
